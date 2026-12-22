@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Live demo · Get Vanished</title>
+  <meta name="description" content="Try all 24 vanishing effects with your own camera. Everything runs in your browser; your video is never uploaded.">
+  <meta name="theme-color" content="#07060d">
+  <link rel="icon" href="img/icon128.png" type="image/png">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header class="nav solid">
+    <a class="brand" href="./"><img src="img/icon48.png" width="30" height="30" alt=""> Get&nbsp;Vanished</a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav-links" aria-label="Main">
+      <a href="./#powers">All powers</a>
+      <a href="./#install">Get the extension</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <main class="demo" id="demo">
+    <section class="demo-main">
+      <h1>Try it on yourself</h1>
+      <div class="viewer">
+        <div class="screen mirror" id="screen">
+          <canvas id="view" width="1280" height="720" aria-label="Your camera with effects"></canvas>
+          <div class="hud-chip" id="seen" hidden>Looking for you…</div>
+          <div class="holding" id="holding" hidden><span></span><span class="progress"><i></i></span></div>
+          <div class="gate" id="gate">
+            <h3>Your camera, your browser, nobody else</h3>
+            <p>Video is processed on this device and is never uploaded or recorded. Some effects flash and move quickly.</p>
+            <button type="button" class="btn primary" id="start">Start camera</button>
+            <p id="error" role="alert" hidden></p>
+            <p>By starting you agree to the <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn primary" id="capture" disabled>1 · Capture background</button>
+          <button type="button" class="btn" id="cast" disabled>2 · Vanish</button>
+          <button type="button" class="btn" id="back" disabled>3 · Come back</button>
+          <button type="button" class="btn" id="stop" hidden>Stop camera</button>
+        </div>
+        <div class="switches">
+          <label><input type="checkbox" id="gestures" checked> Hand gestures</label>
+          <label><input type="checkbox" id="mirror" checked> Mirror my view</label>
+          <label><input type="checkbox" id="softFlash"> Soft flashes</label>
+          <label><input type="checkbox" id="shake" checked> Camera shake</label>
+        </div>
+      </div>
+      <div class="coach" id="coach">
+        <h3 id="coach-name">Prism Gaze</h3>
+        <p><b>Gesture:</b> <span id="coach-gesture">V sign held across your eyes</span>.</p>
+        <p id="coach-step">Start your camera to begin.</p>
+      </div>
+    </section>
+
+    <aside class="demo-side" aria-label="Choose a power">
+      <div class="tabs" role="tablist" aria-label="Segment" id="tabs"></div>
+      <div class="cards" id="cards"></div>
+      <p class="warn">Gestures work within the segment you have open. Keyboard: Alt+Shift+1 to 9 to vanish, Alt+Shift+0 to return, Alt+Shift+C to capture.</p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="https://github.com/abrar225/Get-vanished/issues" rel="noopener noreferrer">Report a problem</a></nav>
+    <p class="fine">Not affiliated with or endorsed by Google.</p>
+  </footer>
+
+  <script src="vendor/mediapipe_vision.js"></script>
+  <script src="vendor/vision_wasm_loader.js"></script>
+  <script src="engine/core.js"></script>
+  <script src="engine/vision.js"></script>
+  <script src="engine/gestures.js"></script>
+  <script src="engine/fx.js"></script>
+  <script src="engine/shaders.js"></script>
+  <script src="engine/gl.js"></script>
+  <script src="engine/effects/mask-art.js"></script>
+  <script src="engine/effects/heroes.js"></script>
+  <script src="engine/effects/anime.js"></script>
+  <script src="engine/effects/exits.js"></script>
+  <script src="engine/director.js"></script>
+  <script src="engine/studio.js"></script>
+  <script src="engine/ui.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/demo.js"></script>
+</body>
+</html>
