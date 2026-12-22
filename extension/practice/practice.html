@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Main Character Mode · Practice Room</title>
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body class="mcm-theme">
+  <div class="window mcm-glass">
+    <header class="titlebar">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h1>Main Character Mode <span>Practice Room</span></h1>
+    </header>
+
+    <div class="content">
+      <main class="stage-col">
+        <div class="stage mirror" id="stage">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="points" aria-hidden="true"></canvas>
+          <div class="hint" id="hint" role="status">Starting your camera…</div>
+        </div>
+
+        <div class="toolbar">
+          <button id="capture" class="mcm-btn primary" type="button">Capture Background</button>
+          <button id="back" class="mcm-btn" type="button">Come Back</button>
+        </div>
+
+        <div class="options">
+          <label><span>Mirror</span><input class="mcm-switch" type="checkbox" role="switch" id="mirror" checked></label>
+          <label><span>Show tracking</span><input class="mcm-switch" type="checkbox" role="switch" id="skeleton" checked></label>
+          <label><span>Hand gestures</span><input class="mcm-switch" type="checkbox" role="switch" id="gestures" checked></label>
+          <label><span>Soft flashes</span><input class="mcm-switch" type="checkbox" role="switch" id="softFlash"></label>
+        </div>
+
+        <div class="status">
+          <span class="mcm-chip" id="s-tracker"><i></i><span>Trackers idle</span></span>
+          <span class="mcm-chip" id="s-plate"><i></i><span>No background</span></span>
+          <span class="mcm-chip" id="s-seen"><i></i><span>Seeing nothing yet</span></span>
+        </div>
+
+        <ol class="steps">
+          <li><b>Capture the background</b>, then step fully out of the picture for the countdown.</li>
+          <li>Come back and <b>hold a gesture</b> until the ring fills, or click a power.</li>
+          <li>Give a <b>thumbs up</b> (or press Come Back) to reappear.</li>
+        </ol>
+        <p class="note">Everything runs on this computer. This page never uploads your video.</p>
+      </main>
+
+      <aside class="side" id="side" aria-label="Powers"></aside>
+    </div>
+  </div>
+
+  <script src="../vendor/mediapipe_vision.js"></script>
+  <script src="../vendor/vision_wasm_loader.js"></script>
+  <script src="../engine/core.js"></script>
+  <script src="../engine/vision.js"></script>
+  <script src="../engine/gestures.js"></script>
+  <script src="../engine/fx.js"></script>
+  <script src="../engine/shaders.js"></script>
+  <script src="../engine/gl.js"></script>
+  <script src="../engine/effects/mask-art.js"></script>
+  <script src="../engine/effects/heroes.js"></script>
+  <script src="../engine/effects/anime.js"></script>
+  <script src="../engine/effects/exits.js"></script>
+  <script src="../engine/director.js"></script>
+  <script src="../engine/studio.js"></script>
+  <script src="../engine/ui.js"></script>
+  <script src="practice.js"></script>
+</body>
+</html>

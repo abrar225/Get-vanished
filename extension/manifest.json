@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Main Character Mode",
+  "version": "2.2.0",
+  "description": "Vanish from Google Meet with a hand gesture: hero, anime-style and dramatic-exit effects. Runs entirely in your browser.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open the Main Character Mode practice room",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self'"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": [
+        "vendor/mediapipe_vision.js",
+        "vendor/vision_wasm_loader.js",
+        "engine/vision.js",
+        "content/bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": [
+        "engine/core.js",
+        "engine/gestures.js",
+        "engine/fx.js",
+        "engine/shaders.js",
+        "engine/gl.js",
+        "engine/effects/mask-art.js",
+        "engine/effects/heroes.js",
+        "engine/effects/anime.js",
+        "engine/effects/exits.js",
+        "engine/director.js",
+        "engine/studio.js",
+        "engine/ui.js",
+        "content/camera-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["models/*", "vendor/vision_wasm_internal.wasm"],
+      "matches": ["https://meet.google.com/*"]
+    }
+  ]
+}
