@@ -63,6 +63,8 @@
     studio.plate = null; // the picture of your room is forgotten with the camera
     studio.cameraClosed();
     g.clearRect(0, 0, view.width, view.height);
+    view.classList.remove('live');
+    $('screen').style.aspectRatio = ''; // back to the welcome card's shape
     $('gate').hidden = false;
     $('start').disabled = false;
     $('stop').hidden = true;

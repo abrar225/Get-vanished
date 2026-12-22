@@ -1,8 +1,11 @@
-// Landing page: kinetic headlines, embers, the live stages and the power lab.
+// Landing page: ticker, headlines, the live stages, the carousel, hotspots,
+// timeline and quiz.
 (() => {
   const MCM = globalThis.__MCM;
   const $ = (id) => document.getElementById(id);
+  const all = (selector) => document.querySelectorAll(selector);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smooth = still ? 'auto' : 'smooth';
   const el = (tag, props = {}, ...children) => {
     const node = document.createElement(tag);
     for (const [key, value] of Object.entries(props)) {
@@ -24,8 +27,16 @@
     return svg;
   };
 
+  // ---- repeating strips ----
+  const repeat = (target, items, times) => {
+    for (let i = 0; i < times; i++) target.append(...items());
+  };
+  repeat($('ticker'), () => [el('span', {}, 'A home for dramatic exits'), el('b', {}, '✦')], 12);
+  repeat($('facts'), () => [['24', 'exits to choose from'], ['0', 'videos uploaded'], ['1', 'thumbs up to return'], ['$0', 'to use']]
+    .map(([n, t]) => el('span', {}, el('i', {}), el('b', {}, n), el('small', {}, t))), 4);
+
   // ---- headlines rise letter by letter ----
-  document.querySelectorAll('[data-split]').forEach((line) => {
+  all('[data-split]').forEach((line) => {
     const text = line.textContent;
     line.setAttribute('aria-label', text);
     let n = 0;
@@ -45,25 +56,18 @@
     }).observe(line);
   });
 
-  // ---- marquee ----
-  const row = (list) => {
-    const chips = () => list.map((p) => {
-      const chip = el('span', { class: 'chip' }, svgIcon(p.icon), p.name);
-      chip.style.setProperty('--c', p.color);
-      return chip;
-    });
-    return [...chips(), ...chips()];
-  };
-  $('marquee-a').append(...row(MCM.POWERS.slice(0, 12)));
-  $('marquee-b').append(...row(MCM.POWERS.slice(12)));
+  // ---- words sliding along the wave ----
+  const wave = $('wave-text');
+  if (!still) {
+    addEventListener('scroll', () => wave.setAttribute('startOffset', String(-((scrollY * 0.45) % 1100))), { passive: true });
+  }
 
   // ---- live stages ----
-  const unsupported = (e) => {
+  document.addEventListener('unsupported', (e) => {
     const screen = e.target.closest('.screen');
     screen.querySelector('.nogl').hidden = false;
     screen.classList.add('broken');
-  };
-  document.addEventListener('unsupported', unsupported);
+  });
 
   const SHOW = ['portal', 'phoenix', 'mask', 'comet', 'blackhole', 'lotus', 'optic', 'beamup', 'bifrost', 'confetti'];
   let turn = 0;
@@ -82,7 +86,7 @@
     lab = new Theatre($('lab-stage'), { onEnd: (p) => lab.play(p.id) });
   } catch (error) {
     console.warn(error);
-    document.querySelectorAll('.screen').forEach((s) => unsupported({ target: s }));
+    all('.screen').forEach((s) => s.dispatchEvent(new CustomEvent('unsupported', { bubbles: true })));
   }
   hero?.play(SHOW[0]);
   if (still) hero?.pause(true);
@@ -99,16 +103,16 @@
     paintPause(hero.paused);
   });
   $('hero-next').addEventListener('click', () => {
-    hero?.play(SHOW[++turn % SHOW.length]);
-    if (hero?.paused) {
-      hero.pause(false);
-      paintPause(false);
-    }
+    if (!hero) return;
+    hero.pause(false);
+    paintPause(false);
+    hero.play(SHOW[++turn % SHOW.length]);
   });
 
-  // ---- power lab ----
+  // ---- the collection ----
   let segment = 'heroes';
   let chosen = 'optic';
+  let started = false;
   const tabs = $('tabs');
   const cards = $('cards');
 
@@ -117,43 +121,122 @@
     $('lab-name').textContent = p.name;
     $('lab-gesture').textContent = p.gesture;
     $('lab-try').setAttribute('href', `demo.html#${p.id}`);
-    $('powers').style.setProperty('--c', p.color);
-    for (const card of cards.children) card.setAttribute('aria-pressed', String(card.dataset.power === chosen));
-    if (play) lab?.play(p.id);
+    $('lab').style.setProperty('--c', p.color);
+    for (const card of cards.children) card.classList.toggle('on', card.dataset.power === chosen);
+    if (play) {
+      started = true;
+      lab?.play(p.id);
+    }
+  };
+  const watch = (p) => {
+    choose(p);
+    $('lab').scrollIntoView({ behavior: smooth, block: 'center' });
   };
 
-  const list = () => {
+  const scrub = () => {
+    const room = cards.scrollWidth - cards.clientWidth;
+    const size = cards.scrollWidth ? cards.clientWidth / cards.scrollWidth : 1;
+    $('scrub').style.width = `${size * 100}%`;
+    $('scrub').style.transform = `translateX(${room > 0 ? (cards.scrollLeft / room) * (1 / size - 1) * 100 : 0}%)`;
+  };
+
+  const list = (next) => {
+    segment = next;
     for (const tab of tabs.children) tab.setAttribute('aria-selected', String(tab.dataset.segment === segment));
     cards.replaceChildren(...MCM.powersIn(segment).map((p, i) => {
-      const card = el('button', { type: 'button', class: 'power', 'data-power': p.id, 'aria-pressed': String(p.id === chosen), onclick: () => {
-        choose(p);
-        if (innerWidth < 960) $('lab-stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
-      } },
-      el('img', { src: `img/fx/${p.id}.webp`, alt: '', width: '480', height: '270', loading: 'lazy' }),
-      el('span', {}, svgIcon(p.icon), el('b', {}, p.name)));
+      const card = el('article', { class: 'product', 'data-power': p.id },
+        el('div', { class: 'thumb' }, el('img', { src: `img/fx/${p.id}.webp`, alt: '', width: '480', height: '270', loading: 'lazy' })),
+        el('h4', {}, svgIcon(p.icon), p.name),
+        el('p', {}, p.gesture),
+        el('button', { type: 'button', onclick: () => watch(p), 'aria-label': `Watch ${p.name}` }, 'Watch it'));
       card.style.setProperty('--c', p.color);
       card.style.setProperty('--i', i);
       return card;
     }));
+    cards.scrollLeft = 0;
+    scrub();
   };
   tabs.append(...MCM.SEGMENTS.map((s) => el('button', { type: 'button', role: 'tab', 'data-segment': s.id, onclick: () => {
-    segment = s.id;
-    list();
-    choose(MCM.powersIn(segment)[0]);
-  } }, `${s.name} · ${MCM.powersIn(s.id).length}`)));
-  list();
+    list(s.id);
+    choose(MCM.powersIn(s.id)[0]);
+  } }, `${s.name} (${MCM.powersIn(s.id).length})`)));
+  list(segment);
   choose(MCM.power(chosen), false);
-  // Start the lab only when it scrolls into view.
+  cards.addEventListener('scroll', scrub, { passive: true });
+  addEventListener('resize', scrub);
+  all('[data-scroll]').forEach((b) => b.addEventListener('click', () => cards.scrollBy({ left: Number(b.dataset.scroll) * cards.clientWidth * 0.8, behavior: smooth })));
+  // Start the big stage only when it scrolls into view.
   new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    lab?.play(chosen);
-    if (still) lab?.pause(false);
+    if (!started) lab?.play(chosen);
   }, { rootMargin: '100px' }).observe($('lab-stage'));
 
+  all('[data-goto]').forEach((row) => row.addEventListener('click', () => {
+    list(row.dataset.goto);
+    watch(MCM.powersIn(segment)[0]);
+  }));
+
+  // ---- hotspots ----
+  all('.bit').forEach((bit) => bit.addEventListener('click', () => {
+    all('.bit').forEach((b) => b.classList.toggle('on', b === bit));
+    const fact = $('fact');
+    fact.textContent = bit.dataset.fact;
+    fact.classList.remove('pop');
+    void fact.offsetWidth; // restart the animation
+    fact.classList.add('pop');
+  }));
+
+  // ---- timeline arrows ----
+  all('[data-story]').forEach((b) => b.addEventListener('click', () => $('timeline').scrollBy({ left: Number(b.dataset.story) * 320, behavior: smooth })));
+
+  // ---- quiz ----
+  const QUESTIONS = [
+    ['The meeting is 20 minutes over. You…', [['Stand up and save the day', 'heroes'], ['Power up in silence', 'anime'], ['Look for the nearest door', 'exits']]],
+    ['Your entrance music is…', [['Big brass and drums', 'heroes'], ['An opening theme with lyrics', 'anime'], ['A single comedy trombone', 'exits']]],
+    ['Pick a finish.', [['Clean and mysterious', 0], ['Loud and fiery', 1], ['Soft and pretty', 2]]],
+  ];
+  const RESULTS = { heroes: ['telepath', 'mask', 'portal'], anime: ['storm', 'phoenix', 'lotus'], exits: ['code', 'blackhole', 'confetti'] };
+  const options = $('quiz-options');
+  const text = $('quiz-text');
+  const startButton = $('quiz-start');
+  let answers = [];
+
+  const ask = (i) => {
+    if (i < QUESTIONS.length) {
+      const [question, choices] = QUESTIONS[i];
+      text.textContent = `${i + 1} of ${QUESTIONS.length}. ${question}`;
+      options.replaceChildren(...choices.map(([label, value]) => el('button', { type: 'button', onclick: () => {
+        answers.push(value);
+        ask(i + 1);
+      } }, label)));
+      options.firstChild.focus({ preventScroll: true });
+      return;
+    }
+    const [instinct, music, finish] = answers;
+    // Your entrance music decides, unless your first instinct was to leave.
+    const winner = instinct === 'exits' ? instinct : music;
+    const p = MCM.power(RESULTS[winner][finish]);
+    text.textContent = `You are ${p.name}. To do it: ${p.gesture.toLowerCase()}.`;
+    options.replaceChildren(
+      el('img', { src: `img/fx/${p.id}.webp`, alt: p.name, width: '480', height: '270' }),
+      el('a', { class: 'pill lime', href: `demo.html#${p.id}` }, 'Try it on me'),
+      el('button', { type: 'button', onclick: () => {
+        list(p.segment);
+        watch(p);
+      } }, 'Watch it above'));
+    startButton.textContent = 'Play again';
+    startButton.hidden = false;
+  };
+  startButton.addEventListener('click', () => {
+    answers = [];
+    startButton.hidden = true;
+    ask(0);
+  });
+
   // ---- copy buttons ----
-  document.querySelectorAll('[data-copy]').forEach((button) => button.addEventListener('click', async () => {
-    const label = button.querySelector('span');
+  all('[data-copy]').forEach((button) => button.addEventListener('click', async () => {
+    const label = button.querySelector('em');
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
       label.textContent = 'Copied';
@@ -163,82 +246,19 @@
     setTimeout(() => (label.textContent = 'Copy'), 1800);
   }));
 
-  if (still || !matchMedia('(pointer: fine)').matches) return embers();
-
-  // ---- pointer effects: tilt, spotlight, magnetic buttons ----
-  document.querySelectorAll('.tilt').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--rx', `${(0.5 - y) * 6}deg`);
-      card.style.setProperty('--ry', `${(x - 0.5) * 8}deg`);
-      card.style.setProperty('--mx', `${x * 100}%`);
-      card.style.setProperty('--my', `${y * 100}%`);
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-    });
-  });
-  document.querySelectorAll('.magnetic').forEach((button) => {
+  // ---- pointer effects ----
+  if (still || !matchMedia('(pointer: fine)').matches) return;
+  all('.magnetic').forEach((button) => {
     button.addEventListener('pointermove', (e) => {
       const r = button.getBoundingClientRect();
-      button.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.3}px`;
+      button.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.14}px ${(e.clientY - r.top - r.height / 2) * 0.28}px`;
     });
     button.addEventListener('pointerleave', () => (button.style.translate = '0 0'));
   });
-  embers();
-
-  // ---- drifting embers behind everything ----
-  function embers() {
-    const canvas = $('embers');
-    const g = canvas.getContext('2d');
-    const colors = ['#c44bff', '#ff4fd8', '#ff9f0a', '#5ac8fa', '#30d158'];
-    let dots = [];
-    const pointer = { x: -999, y: -999 };
-    const size = () => {
-      canvas.width = innerWidth;
-      canvas.height = innerHeight;
-      dots = Array.from({ length: Math.min(90, Math.round(innerWidth / 16)) }, (_, i) => ({
-        x: MCM.hash(i, 1) * innerWidth,
-        y: MCM.hash(i, 2) * innerHeight,
-        r: 0.6 + MCM.hash(i, 3) * 1.8,
-        v: 8 + MCM.hash(i, 4) * 22,
-        c: colors[i % colors.length],
-        p: MCM.hash(i, 5) * MCM.TAU,
-      }));
-    };
-    size();
-    addEventListener('resize', size);
-    addEventListener('pointermove', (e) => Object.assign(pointer, { x: e.clientX, y: e.clientY }), { passive: true });
-    let last = performance.now();
-    const draw = (now) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      g.clearRect(0, 0, canvas.width, canvas.height);
-      for (const d of dots) {
-        d.y -= d.v * dt;
-        d.x += Math.sin(now / 1400 + d.p) * 6 * dt;
-        const dx = d.x - pointer.x;
-        const dy = d.y - pointer.y;
-        const near = Math.hypot(dx, dy);
-        if (near < 120 && near > 1) {
-          d.x += (dx / near) * (120 - near) * dt * 2;
-          d.y += (dy / near) * (120 - near) * dt * 2;
-        }
-        if (d.y < -8) {
-          d.y = canvas.height + 8;
-          d.x = Math.random() * canvas.width;
-        }
-        g.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(now / 600 + d.p));
-        g.fillStyle = d.c;
-        g.beginPath();
-        g.arc(d.x, d.y, d.r, 0, MCM.TAU);
-        g.fill();
-      }
-      if (!still) requestAnimationFrame(draw);
-    };
-    requestAnimationFrame(draw);
-  }
+  const bits = all('.bit');
+  $('main').addEventListener('pointermove', (e) => {
+    const x = e.clientX / innerWidth - 0.5;
+    const y = e.clientY / innerHeight - 0.5;
+    bits.forEach((b, i) => (b.style.translate = `${x * (16 + i * 7)}px ${y * (12 + i * 6)}px`));
+  }, { passive: true });
 })();
