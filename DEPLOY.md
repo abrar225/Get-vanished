@@ -10,6 +10,9 @@ Everything in `docs/` is a plain static site: no server code, no database, no bu
 - It must be served over **HTTPS**, or browsers will not open the camera.
 - Security headers come from `docs/_headers` (Netlify, Cloudflare Pages), `docs/.htaccess` (Apache, LiteSpeed)
   or `docs/vercel.json` (Vercel). Each page also carries its own Content-Security-Policy.
+- **Hostinger (hPanel):** open the subdomain's **File Manager**, delete the default "Coming soon" file in its web
+  root, upload `get-vanished-website.zip` (made by `tools/build_site.sh`), and extract it into that same folder so
+  `index.html` sits directly in it. Then check **Force HTTPS** is on.
 - **GitHub Pages** (free): repository **Settings → Pages → Deploy from a branch → `main` / `/docs`**, then set
   the custom domain and add a DNS `CNAME` record pointing the subdomain to `abrar225.github.io`.
 
