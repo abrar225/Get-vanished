@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Get Vanished · Leave the meeting like a main character</title>
+  <meta name="description" content="24 hand-gesture vanishing effects for Google Meet. Try them with your camera in the browser, then get the free extension. Your video never leaves your computer.">
+  <meta name="theme-color" content="#07060d">
+  <link rel="canonical" href="https://get-vanished.firehox.com/">
+  <meta property="og:title" content="Get Vanished · Leave the meeting like a main character">
+  <meta property="og:description" content="Make a gesture. Put on a show. Disappear from your own camera feed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://get-vanished.firehox.com/">
+  <meta property="og:image" content="https://get-vanished.firehox.com/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icon128.png" type="image/png">
+  <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scrollbar" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="./"><img src="img/icon48.png" width="30" height="30" alt=""> Get&nbsp;Vanished</a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#powers">Powers</a>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="#safety">Safety</a>
+      <a class="btn small" href="demo.html">Try it live</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow reveal">A Google Meet extension · Main Character Mode</p>
+      <h1 class="kinetic">
+        <span class="line" data-split>Leave the call</span>
+        <span class="line grad" data-split>like a legend.</span>
+      </h1>
+      <p class="lede reveal">Make a gesture. Wings of fire, star gates, black holes, a saucer. Then your camera shows an empty room, and you are simply gone.</p>
+      <div class="cta reveal">
+        <a class="btn primary magnetic" href="demo.html"><span>Try it with your camera</span></a>
+        <a class="btn magnetic" href="#install"><span>Get it free</span></a>
+      </div>
+      <ul class="proof reveal">
+        <li><b data-count="24">24</b> powers</li>
+        <li><b data-count="3">3</b> segments</li>
+        <li><b>0</b> uploads</li>
+        <li><b>$0</b> to use</li>
+      </ul>
+
+      <div class="call reveal" id="hero-call">
+        <div class="call-glow" aria-hidden="true"></div>
+        <div class="call-bar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="call-title">Weekly sync · live preview</span>
+          <span class="rec">LIVE</span>
+        </div>
+        <div class="screen">
+          <canvas id="hero-stage" role="img" aria-label="A cartoon presenter performing a vanishing effect"></canvas>
+          <div class="nowplaying"><b id="hero-name">Sorcerer Portal</b><small id="hero-gesture">Draw a circle with your index finger</small></div>
+          <p class="nogl" hidden>Your browser cannot draw these effects. Try a recent Chrome or Edge with hardware acceleration on.</p>
+        </div>
+        <div class="call-controls">
+          <button type="button" class="round" id="hero-pause" aria-pressed="false" aria-label="Pause animation">❚❚</button>
+          <button type="button" class="round" id="hero-next" aria-label="Next power">▶▶</button>
+          <span class="progress"><i id="hero-progress"></i></span>
+          <span class="round leave" aria-hidden="true">✕</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-hidden="true">
+      <div class="track" id="marquee-a"></div>
+      <div class="track reverse" id="marquee-b"></div>
+    </section>
+
+    <section class="block" id="how">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="reveal">Three moves. Then you are gone.</h2>
+      <ol class="steps">
+        <li class="card tilt reveal">
+          <span class="num">01</span>
+          <div class="art art-capture" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>Capture the empty room</h3>
+          <p>Step out of frame for five seconds. That clean picture of your background is what makes the vanish look real.</p>
+        </li>
+        <li class="card tilt reveal">
+          <span class="num">02</span>
+          <div class="art art-gesture" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="ring-track" cx="60" cy="60" r="48"/><circle class="ring-fill" cx="60" cy="60" r="48"/><path class="hand" d="M48 86V54a5 5 0 0 1 10 0v12-26a5 5 0 0 1 10 0v26-20a5 5 0 0 1 10 0v22-12a5 5 0 0 1 10 0v24c0 14-8 22-22 22-9 0-14-4-18-10L37 79a5 5 0 0 1 8-6z"/></svg></div>
+          <h3>Make your gesture</h3>
+          <p>Hold a pose until the ring fills, or perform a move: a slash, a punch, a circle, a wave. Keyboard shortcuts work too.</p>
+        </li>
+        <li class="card tilt reveal">
+          <span class="num">03</span>
+          <div class="art art-vanish" aria-hidden="true"><i></i></div>
+          <h3>Vanish, then return</h3>
+          <p>Your effect plays on the video everyone sees. A thumbs up rewinds it and you are back in your chair.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" id="powers">
+      <p class="eyebrow reveal">The power lab</p>
+      <h2 class="reveal">All 24 vanishes. Pick one and watch.</h2>
+      <p class="sub reveal">These are not videos. The same effect engine as the extension is drawing them on a cartoon stand-in, right now, on your device.</p>
+      <div class="lab">
+        <div class="lab-stage reveal">
+          <div class="screen">
+            <canvas id="lab-stage" role="img" aria-label="Preview of the selected effect"></canvas>
+            <p class="nogl" hidden>Your browser cannot draw these effects. Try a recent Chrome or Edge with hardware acceleration on.</p>
+          </div>
+          <div class="lab-info">
+            <div>
+              <h3 id="lab-name">Prism Gaze</h3>
+              <p id="lab-gesture">V sign held across your eyes</p>
+            </div>
+            <a class="btn primary" id="lab-try" href="demo.html">Try this on me</a>
+          </div>
+        </div>
+        <div class="lab-list">
+          <div class="tabs" role="tablist" aria-label="Segment" id="tabs"></div>
+          <div class="cards" id="cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="eyebrow reveal">Built like a film set</p>
+      <h2 class="reveal">Small extension. Big production.</h2>
+      <div class="bento">
+        <article class="card wide tilt reveal"><h3>Your video stays home</h3><p>Hand, face and outline tracking run on your own computer with models that ship inside the extension. There is no server to send your picture to, no account and no analytics.</p><span class="glyph">🔒</span></article>
+        <article class="card tilt reveal"><h3>Real depth</h3><p>Effects pass behind you and in front of you, with glow, particles and shockwaves.</p><span class="glyph">✨</span></article>
+        <article class="card tilt reveal"><h3>Comes back cleanly</h3><p>Every vanish plays in reverse on your way back.</p><span class="glyph">↺</span></article>
+        <article class="card tilt reveal"><h3>Gentle mode</h3><p>Soft flashes and reduced motion settings for sensitive eyes.</p><span class="glyph">🌙</span></article>
+        <article class="card wide tilt reveal"><h3>Gestures or shortcuts</h3><p>Talking with your hands? Switch gestures off and use <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>1</kbd>–<kbd>9</kbd> from a floating panel.</p><span class="glyph">⌨️</span></article>
+      </div>
+    </section>
+
+    <section class="block" id="install">
+      <p class="eyebrow reveal">Free download</p>
+      <h2 class="reveal">Install it in one minute.</h2>
+      <p class="sub reveal">For Chrome, Edge, Brave and other Chromium browsers on a computer. Version 116 or newer.</p>
+      <div class="install">
+        <ol class="timeline">
+          <li class="reveal"><b>Download and unzip</b><p>You get a folder called <code>main-character-mode</code>. Keep it somewhere permanent.</p>
+            <a class="btn primary magnetic" href="download/main-character-mode.zip" download><span>Download the extension (13&nbsp;MB)</span></a></li>
+          <li class="reveal"><b>Open the extensions page</b><p>Type this into the address bar, then switch on <em>Developer mode</em>.</p>
+            <button type="button" class="copy" data-copy="chrome://extensions">chrome://extensions <span>Copy</span></button></li>
+          <li class="reveal"><b>Load unpacked</b><p>Click <em>Load unpacked</em> and choose the unzipped folder.</p></li>
+          <li class="reveal"><b>Open Google Meet</b><p>Reload any open Meet tab, turn your camera on, press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>C</kbd> to capture your background, and pick a power from the ⚡ button.</p></li>
+        </ol>
+        <aside class="card note reveal">
+          <h3>Why “Developer mode”?</h3>
+          <p>The extension is shared directly from this site instead of a paid store listing, so your browser asks you to load it yourself. It asks for no permissions beyond running on <code>meet.google.com</code>.</p>
+          <p>Because it is loaded this way it does not update itself. Download again for new versions.</p>
+          <p><a href="https://github.com/abrar225/Get-vanished" rel="noopener noreferrer">Read the source code on GitHub →</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="safety">
+      <p class="eyebrow reveal">Safety and privacy</p>
+      <h2 class="reveal">Honest about what it does.</h2>
+      <div class="faq">
+        <details class="reveal"><summary>Does my camera video leave my computer?</summary><p>The extension and this website never upload it. All tracking and drawing happens in your browser. In a real call, Google Meet sends the video you see (with the effect) to the other people, exactly as it sends your normal camera. <a href="privacy.html">Privacy policy</a></p></details>
+        <details class="reveal"><summary>Can people still hear me when I vanish?</summary><p>Yes. Your microphone is never touched. Mute yourself if you want the full disappearance.</p></details>
+        <details class="reveal"><summary>Do the effects flash?</summary><p>Some have bright bursts and fast motion. If you or your audience are sensitive to flashing light, switch on <em>Soft flashes</em>, or do not use the effects.</p></details>
+        <details class="reveal"><summary>Is it okay to use in any meeting?</summary><p>It is made for fun. Tell people when it matters, follow your workplace or school rules, and never use it to deceive anyone in an exam, an interview or an attendance check. <a href="terms.html">Terms of use</a></p></details>
+        <details class="reveal"><summary>Why does a gesture not work?</summary><p>Face a light, keep your hands fully in frame, and hold the pose still until the ring fills. For a move, show your hand for a moment first, then move.</p></details>
+        <details class="reveal"><summary>Is this made by Google?</summary><p>No. It is an independent project and is not affiliated with or endorsed by Google, or by any film, comics or animation studio. All effect art is original.</p></details>
+      </div>
+    </section>
+
+    <section class="finale">
+      <h2 class="kinetic"><span class="line" data-split>Your exit</span><span class="line grad" data-split>is waiting.</span></h2>
+      <div class="cta reveal">
+        <a class="btn primary magnetic" href="demo.html"><span>Try it live</span></a>
+        <a class="btn magnetic" href="#install"><span>Download free</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><b>Get Vanished</b> · Main Character Mode</p>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="terms.html#licences">Licences</a>
+      <a href="https://github.com/abrar225/Get-vanished/issues" rel="noopener noreferrer">Contact and support</a>
+    </nav>
+    <p class="fine">Google Meet and Chrome are trademarks of Google LLC. This project is independent and not endorsed by Google.</p>
+  </footer>
+
+  <script src="engine/core.js"></script>
+  <script src="engine/gestures.js"></script>
+  <script src="engine/fx.js"></script>
+  <script src="engine/shaders.js"></script>
+  <script src="engine/gl.js"></script>
+  <script src="engine/effects/mask-art.js"></script>
+  <script src="engine/effects/heroes.js"></script>
+  <script src="engine/effects/anime.js"></script>
+  <script src="engine/effects/exits.js"></script>
+  <script src="engine/director.js"></script>
+  <script src="engine/studio.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,3 +1,26 @@
+# Publishing for free
+
+## The website (landing page and live demo)
+
+Everything in `docs/` is a plain static site: no server code, no database, no build step on the host.
+
+- **Refresh it** after changing the extension: `./build.sh`, then `tools/build_site.sh`.
+- **Deploy it:** upload the *contents* of `docs/` (including the hidden `.htaccess`) to the web root of the
+  domain, or point a static host at the repository with `docs` as the publish folder.
+- It must be served over **HTTPS**, or browsers will not open the camera.
+- Security headers come from `docs/_headers` (Netlify, Cloudflare Pages), `docs/.htaccess` (Apache, LiteSpeed)
+  or `docs/vercel.json` (Vercel). Each page also carries its own Content-Security-Policy.
+- **GitHub Pages** (free): repository **Settings → Pages → Deploy from a branch → `main` / `/docs`**, then set
+  the custom domain and add a DNS `CNAME` record pointing the subdomain to `abrar225.github.io`.
+
+## The extension, without paying anything
+
+- **From the website or GitHub:** people download the zip and use **Load unpacked**. No account needed.
+- **Microsoft Edge Add-ons:** Microsoft charges no registration fee. Register at
+  https://partner.microsoft.com/dashboard/microsoftedge/ with a personal Microsoft or GitHub account and upload
+  `main-character-mode-store.zip`. Edge users then get one-click install and automatic updates.
+- **Chrome Web Store:** needs Google's one-time US$5 fee; there is no free way onto it. Steps below, for later.
+
 # Publishing to the Chrome Web Store
 
 This is how everyone can install the extension with one click and get updates automatically.

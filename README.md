@@ -5,6 +5,8 @@ from your own camera feed. There are 24 powers in three segments: Heroes, Anime 
 
 ![Six of the powers](store/screenshot-2-powers.png)
 
+**Website and live demo:** https://get-vanished.firehox.com (source in [`docs/`](docs/))
+
 ## What you need
 
 - A computer (Windows, macOS, Linux or ChromeOS). It does not run on phones or tablets.
