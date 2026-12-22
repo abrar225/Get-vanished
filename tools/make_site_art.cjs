@@ -38,9 +38,9 @@ const BEST = { optic: 0.34, mask: 0.45, portal: 0.45, telepath: 0.3, claws: 0.4,
     Object.assign(card, { width: 1200, height: 630 });
     const g = card.getContext('2d');
     g.drawImage(canvas, 0, 0, 1280, 672, 0, 0, 1200, 630);
-    g.fillStyle = 'rgba(10,8,18,.82)';
+    g.fillStyle = '#4a1fb8';
     g.fillRect(0, 500, 1200, 130);
-    g.fillStyle = '#fff';
+    g.fillStyle = '#f7f1e5';
     g.font = '700 46px system-ui, sans-serif';
     g.textAlign = 'center';
     g.fillText('Get Vanished · Leave the call like a legend', 600, 580);
