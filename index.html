@@ -107,7 +107,8 @@
     <!-- the collection: live stage and a carousel of exits -->
     <section class="collection" id="exits">
       <h2>All 24 exits</h2>
-      <p class="under">Pick a card. The real effect engine draws it, live, on your device.</p>
+      <p class="under">Pick a card and watch it drawn live, on your device.</p>
+      <div class="tabs" role="tablist" aria-label="Segment" id="tabs"></div>
       <div class="stage-card" id="lab">
         <div class="screen">
           <canvas id="lab-stage" role="img" aria-label="Preview of the selected effect"></canvas>
@@ -118,7 +119,6 @@
           <a class="pill solid" id="lab-try" href="demo.html">Try this on me</a>
         </div>
       </div>
-      <div class="tabs" role="tablist" aria-label="Segment" id="tabs"></div>
       <div class="carousel" id="cards"></div>
       <div class="scrub">
         <button type="button" class="dot-btn" data-scroll="-1" aria-label="Scroll left">←</button>
