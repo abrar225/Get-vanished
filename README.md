@@ -255,8 +255,10 @@ Found a bug or have an idea for exit number 25? [Open an issue](https://github.c
 
 More of Abrar's work is at [abrarakhunji.com](https://abrarakhunji.com).
 
-## Credits
+## Licence
 
-Tracking uses [MediaPipe](https://github.com/google-ai-edge/mediapipe) and Google's hand, face and selfie segmentation models, under the [Apache 2.0 licence](extension/vendor/LICENSE-mediapipe.txt). The website's fonts are under the [SIL Open Font License](docs/fonts/).
+The code and effect art are under the [MIT licence](LICENSE), copyright Abrar Akhunji. You can use, change and share them if you keep the notice.
+
+Tracking uses [MediaPipe](https://github.com/google-ai-edge/mediapipe) and Google's hand, face and selfie segmentation models, under the [Apache 2.0 licence](extension/vendor/LICENSE-mediapipe.txt). The website's fonts are under the [SIL Open Font License](docs/fonts/). Both keep their own terms.
 
 All effect art, names and shapes are original. The Anime segment is anime in style and copies no show's characters or moves. This project is not affiliated with Google, or with any film, comics or animation studio.
