@@ -130,7 +130,9 @@
   };
   const watch = (p) => {
     choose(p);
-    $('lab').scrollIntoView({ behavior: smooth, block: 'center' });
+    // Bring the stage into view only when it is not already on screen.
+    const box = $('lab').getBoundingClientRect();
+    if (box.top < 70 || box.bottom > innerHeight) $('exits').scrollIntoView({ behavior: smooth, block: 'start' });
   };
 
   const scrub = () => {
@@ -144,11 +146,11 @@
     segment = next;
     for (const tab of tabs.children) tab.setAttribute('aria-selected', String(tab.dataset.segment === segment));
     cards.replaceChildren(...MCM.powersIn(segment).map((p, i) => {
-      const card = el('article', { class: 'product', 'data-power': p.id },
+      const card = el('article', { class: 'product', 'data-power': p.id, onclick: () => watch(p) },
         el('div', { class: 'thumb' }, el('img', { src: `img/fx/${p.id}.webp`, alt: '', width: '480', height: '270', loading: 'lazy' })),
         el('h4', {}, svgIcon(p.icon), p.name),
         el('p', {}, p.gesture),
-        el('button', { type: 'button', onclick: () => watch(p), 'aria-label': `Watch ${p.name}` }, 'Watch it'));
+        el('button', { type: 'button', 'aria-label': `Watch ${p.name}` }, 'Watch it')); // the click bubbles to the card
       card.style.setProperty('--c', p.color);
       card.style.setProperty('--i', i);
       return card;
@@ -176,6 +178,51 @@
     list(row.dataset.goto);
     watch(MCM.powersIn(segment)[0]);
   }));
+
+  // ---- grid paper: measure one cell so that pictures and numbers sit on the lines ----
+  const sheets = all('.grid-paper');
+  const measure = () => sheets.forEach((s) => {
+    if (innerWidth <= 1000) return s.style.removeProperty('--cell');
+    const pad = parseFloat(getComputedStyle(s).paddingLeft);
+    s.style.setProperty('--cell', `${(s.clientWidth - 2 * pad) / 12}px`);
+  });
+  addEventListener('resize', measure);
+  measure();
+
+  // ---- program rows light up in turn, and follow the pointer ----
+  const rows = [...all('.row')];
+  let lit = 1;
+  let held = false;
+  const light = (i) => {
+    lit = i;
+    rows.forEach((r, n) => r.classList.toggle('on', n === i));
+  };
+  light(lit);
+  rows.forEach((r, i) => {
+    r.addEventListener('pointerenter', () => {
+      held = true;
+      light(i);
+    });
+    r.addEventListener('pointerleave', () => (held = false));
+  });
+  if (!still) setInterval(() => !held && !document.hidden && light((lit + 1) % rows.length), 2200);
+
+  // ---- numbers count up when they arrive ----
+  all('.num b').forEach((b) => {
+    const goal = Number(b.textContent);
+    if (still || !goal) return;
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const t0 = performance.now();
+      const tick = (now) => {
+        const k = Math.min(1, Math.max(0, (now - t0) / 1100));
+        b.textContent = String(Math.round(goal * (1 - (1 - k) ** 3)));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 }).observe(b);
+  });
 
   // ---- hotspots ----
   all('.bit').forEach((bit) => bit.addEventListener('click', () => {

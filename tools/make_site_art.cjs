@@ -28,7 +28,7 @@ const BEST = { optic: 0.34, mask: 0.45, portal: 0.45, telepath: 0.3, claws: 0.4,
       theatre.play(id);
       theatre.clock = 900 + t * globalThis.__MCM.power(id).duration;
       theatre.draw();
-      small.getContext('2d').drawImage(canvas, 0, 0, 480, 270);
+      small.getContext('2d').drawImage(canvas, 150, 74, 980, 551, 0, 0, 480, 270);
       out[`fx/${id}.webp`] = small.toDataURL('image/webp', 0.82);
     }
     theatre.play('phoenix');
